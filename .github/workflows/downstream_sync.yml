@@ -37,7 +37,7 @@ env:
   # in order to process all tags from the minimum tag to highest tag.
   # NOTE: The oldest tag without a downstream tag is always processed first, so a tag
   #       that fails the checks blocks all newer ones. Raise MIN_TAG above it to skip it.
-  MIN_TAG: '1.3.0'
+  MIN_TAG: '1.3.1'
 
 jobs:
   prepare-transform:
