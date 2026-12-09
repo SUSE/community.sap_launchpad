@@ -1,0 +1,24 @@
+---
+# Configuration file for changes before build.
+
+# Types of available options for transformation:
+# - remove_paths - Removes the specified files or directories.
+# - remove_lines - Removes lines matching the patterns from the files matching specified glob patterns.
+# - replace_text - Replaces text in files matching specified glob patterns.
+# - update_yaml_key - Updates a specific key's value in the specified YAML files matching specified glob patterns.
+# - append_yaml_list - Appends a new item to a list in the specified YAML files matching specified glob patterns.
+# - set_yaml_value - Sets or replaces a specific key's value in the specified YAML files matching specified glob patterns.
+# - remove_yaml_list_items - Removes specific items from a list in the specified YAML files matching specified glob patterns.
+
+# NOTE: Put the comment of a change directly under its 'type:' line, never above the '- type:' line.
+#       A comment above '- type:' is attached to the last value of the previous change. When that
+#       value is written into a YAML file ('value' or 'new_item'), the comment is copied there too.
+
+# NOTE: This downstream code is not transformed to 'suse' namespace, resulting in minimal changes to the upstream content.
+
+changes:
+
+  - type: remove_paths
+    paths:
+      # Upstream workflows must not be pushed: GITHUB_TOKEN is refused for '.github/workflows'.
+      - ".github/workflows"
